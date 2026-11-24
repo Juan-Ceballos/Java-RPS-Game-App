@@ -1,12 +1,21 @@
 package main;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
+import main.GameCPU.BossCPU;
+import main.GameCPU.PaperCPU;
+import main.GameCPU.RockCPU;
+import main.GameCPU.ScissorCPU;
+
 public class RPSGame {
-    private String setRoundOpponent(int round) {
-        return "";
-    }
+    final RockCPU rocky  = new RockCPU();
+    final ScissorCPU cutter = new ScissorCPU();
+    final BossCPU boss = new BossCPU(); 
+    final PaperCPU piper = new PaperCPU();
+    final ArrayList<GameCPU> cpus = new ArrayList<>(List.of(rocky, cutter, piper, boss));
     public static void main(String[] args) {
         // int randomNum = ThreadLocalRandom.current().nextInt(0, 3);
         // System.out.println(randomNum); 
@@ -20,6 +29,6 @@ public class RPSGame {
         System.out.println(gs.getOpeningPrompt());
         System.out.println(gs.firstOpponentPrompt());
         gs.displayGameBoard();
-
+        
     }
 }

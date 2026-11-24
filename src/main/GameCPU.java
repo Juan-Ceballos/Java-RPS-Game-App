@@ -1,5 +1,7 @@
 package main;
 
+import java.util.ArrayList;
+
 public abstract class GameCPU {
     final int rockIndex = 2;
     final int paperIndex = 5;
@@ -8,6 +10,7 @@ public abstract class GameCPU {
     final String rock = "rock";
     final String Paper = "paper";
     final String Scissor = "scissor";
+     
     String name;
 
     public GameCPU() {}
@@ -43,8 +46,8 @@ public abstract class GameCPU {
         }
     }
 
-    class ScissorsCPU extends GameCPU {
-        public ScissorsCPU() {
+    class ScissorCPU extends GameCPU {
+        public ScissorCPU() {
             name = "Cutter";
         }
         String makeChoice(int choiceRangeNum) {
@@ -58,7 +61,9 @@ public abstract class GameCPU {
     }
 
     class BossCPU extends GameCPU {
-        public BossCPU() {}
+        public BossCPU() {
+            name = "Boss";
+        }
         String makeChoice(int choiceRangeNum) {
             if (choiceRangeNum <= rockIndex) {
                 return "rock";
