@@ -118,7 +118,7 @@ public class GameState {
 
     public String declareWinnerRound(String cpuName) {
         if (isPlayerWinner) {
-            return winningPrompt + playerName;
+            return winningPrompt + "You";
         } else if (isPlayerTie) {
             return tiePrompt;
         } else {
@@ -126,17 +126,17 @@ public class GameState {
         }
     }
 
-    public void setOpponent(int round) {
-        if (round == roundOne) {
-            currentOpponent = cpuPlayerRocky;
-        } else if (round == roundTwo) {
-            currentOpponent = cpuPlayerPipper;
-        } else if (round == roundThree) {
-            currentOpponent = cpuPlayerCutter;
-        } else {
-            currentOpponent = cpuPlayerBoss;
-        }
-    }
+    // public void setOpponent(int round) {
+    //     if (round == roundOne) {
+    //         currentOpponent = cpuPlayerRocky;
+    //     } else if (round == roundTwo) {
+    //         currentOpponent = cpuPlayerPipper;
+    //     } else if (round == roundThree) {
+    //         currentOpponent = cpuPlayerCutter;
+    //     } else {
+    //         currentOpponent = cpuPlayerBoss;
+    //     }
+    // }
 
     public void setWinner() {
         if (getPlayerScore() == 10) {

@@ -5,16 +5,11 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
-import main.GameCPU.BossCPU;
-import main.GameCPU.PaperCPU;
-import main.GameCPU.RockCPU;
-import main.GameCPU.ScissorCPU;
-
 public class RPSGame {
-    final RockCPU rocky  = new RockCPU();
-    final ScissorCPU cutter = new ScissorCPU();
-    final BossCPU boss = new BossCPU(); 
-    final PaperCPU piper = new PaperCPU();
+    final GameCPU rocky = new RockCPU("Rocky");
+    final GameCPU cutter = new ScissorCPU("Cutter");
+    final GameCPU boss = new BossCPU("Boss"); 
+    final GameCPU piper = new PaperCPU("Piper");
     final ArrayList<GameCPU> cpus = new ArrayList<>(List.of(rocky, cutter, piper, boss));
     public static void main(String[] args) {
         // int randomNum = ThreadLocalRandom.current().nextInt(0, 3);
@@ -28,7 +23,7 @@ public class RPSGame {
         //gs.startGauntletPrompt();
         System.out.println(gs.getOpeningPrompt());
         System.out.println(gs.firstOpponentPrompt());
-        gs.displayGameBoard();
+        //gs.displayGameBoard();
         
     }
 }
